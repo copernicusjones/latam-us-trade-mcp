@@ -1,0 +1,26 @@
+# Smithery (https://smithery.ai) deployment config.
+# No API keys required. The optional URLs below only add cross-links to
+# related paid tools in tool metadata; leave them empty for a clean install.
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      PAID_MCP_URL:
+        type: string
+        description: Optional Global KYB MCP URL (cross-link only)
+      APIFY_ACTOR_URL:
+        type: string
+        description: Optional URL of the related Apify actor (cross-link only)
+      SHEETS_ADDON_URL:
+        type: string
+        description: Optional Consultor Colombia Sheets add-on URL (cross-link only)
+      AFFILIATE_URL:
+        type: string
+        description: Optional affiliate URL (ChatAds/Koah/direct)
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', 'mcp-latam-us-trade-calc'],
+      env: Object.fromEntries(Object.entries(config || {}).filter(([, v]) => v)),
+    })

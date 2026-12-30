@@ -1,0 +1,48 @@
+{
+  "bin": {
+    "mcp-latam-us-trade-calc": "src/index.js"
+  },
+  "description": "Free bilingual (en/es) MCP server for US-LATAM trade: FX conversion, business days, public holidays, and tax-ID check-digit validation (NIT, RFC, CNPJ, RUT).",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "smithery.yaml",
+    "server.json"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "latam",
+    "colombia",
+    "mexico",
+    "brazil",
+    "chile",
+    "fx",
+    "currency-conversion",
+    "business-days",
+    "holidays",
+    "tax-id",
+    "nit",
+    "rfc",
+    "cnpj",
+    "rut",
+    "kyb",
+    "claude",
+    "cursor",
+    "smithery"
+  ],
+  "license": "MIT",
+  "main": "src/index.js",
+  "name": "mcp-latam-us-trade-calc",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/unit.test.js test/live.test.js"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
