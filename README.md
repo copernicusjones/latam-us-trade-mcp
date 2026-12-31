@@ -29,7 +29,16 @@ Note: a valid check digit means the tax ID is **well-formed**, not that the comp
 
 ## Install
 
-Once published to npm, the one-liner everywhere is `npx -y mcp-latam-us-trade-calc`. Until then, point the config at a local checkout: `node /path/to/mcp-latam-us-trade-calc/src/index.js`.
+Install from the existing public GitHub repository. The npm package name returned HTTP 404 at review time; do not use `npx` until an actual release is verified. Requires Node 18+ and Git, no npm install or API key.
+
+```bash
+git clone https://github.com/copernicusjones/latam-us-trade-mcp.git
+cd latam-us-trade-mcp
+node --version
+node --test test/unit.test.js
+```
+
+Use the **absolute path** to the cloned `src/index.js` in the MCP config below (replace `ABSOLUTE_PATH`). This is a local stdio server; start it through your MCP client, then inspect its Tools list.
 
 **Claude Desktop** (`claude_desktop_config.json`):
 
@@ -37,8 +46,8 @@ Once published to npm, the one-liner everywhere is `npx -y mcp-latam-us-trade-ca
 {
   "mcpServers": {
     "latam-us-trade-calc": {
-      "command": "npx",
-      "args": ["-y", "mcp-latam-us-trade-calc"]
+      "command": "node",
+      "args": ["ABSOLUTE_PATH/latam-us-trade-mcp/src/index.js"]
     }
   }
 }
@@ -50,8 +59,8 @@ Once published to npm, the one-liner everywhere is `npx -y mcp-latam-us-trade-ca
 {
   "mcpServers": {
     "latam-us-trade-calc": {
-      "command": "npx",
-      "args": ["-y", "mcp-latam-us-trade-calc"]
+      "command": "node",
+      "args": ["ABSOLUTE_PATH/latam-us-trade-mcp/src/index.js"]
     }
   }
 }
@@ -64,8 +73,8 @@ Once published to npm, the one-liner everywhere is `npx -y mcp-latam-us-trade-ca
   "servers": {
     "latam-us-trade-calc": {
       "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "mcp-latam-us-trade-calc"]
+      "command": "node",
+      "args": ["ABSOLUTE_PATH/latam-us-trade-mcp/src/index.js"]
     }
   }
 }
@@ -73,7 +82,7 @@ Once published to npm, the one-liner everywhere is `npx -y mcp-latam-us-trade-ca
 
 ## Cross-links (pre-wired)
 
-This calculator is free and needs no key. Two live links ship as defaults, so a plain `npx` install already points at working products:
+This calculator is free and needs no key. Two live links ship as defaults, so a local install provides the documented links:
 
 - [Open B2B data MCP catalog](https://github.com/copernicusjones/open-b2b-data-mcp) — free, MIT-licensed data servers, including Colombia and LATAM lookups
 - [Hosted Apify actors](https://apify.com/cherished_denizen) — LATAM business data extraction you can run on demand
@@ -100,7 +109,7 @@ npm start  # run the MCP server on stdio
 ## Registry submission notes
 
 - **GitHub**: push this folder as its own repo (MIT). Add topics: `mcp`, `mcp-server`, `latam`, `colombia`, `kyb`, `currency-conversion`.
-- **npm**: `npm publish` (name is unscoped; check availability first, or publish under a scope and update the snippets + `server.json` identifier).
+- **npm**: not currently verified as published; the GitHub checkout path above is the supported default. Do not switch instructions until a registry release is verified.
 - **Smithery**: `smithery.yaml` is included; connect the GitHub repo at smithery.ai.
 - **mcp.so / Glama**: submit the GitHub repo URL; both index the README and tool list automatically.
 - **Official MCP registry**: `server.json` is included. Before submitting, set `name` to your registry namespace (e.g. `io.github.<username>/mcp-latam-us-trade-calc`) and publish the npm package first.
